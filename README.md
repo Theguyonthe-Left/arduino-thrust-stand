@@ -1,22 +1,22 @@
-# Arduino Thrust Stand
+# Arduino Propulsion Test Stand
 
-An automated test stand for electric motors and propellers. It runs the throttle, records thrust, voltage and current, and saves each test to an SD card as a CSV file.
+An automated test stand for brushless motors and propellers. It sends PWM signals to the esc for throttle commands, records thrust from a load cell, and reads voltage and current from a hall effect sensor. It then saves each test to an SD card as a CSV file.
 
-I designed the electronics and wrote the software as propulsion and electronics subsystem lead for the University of Tennessee's 2025-26 AIAA Design/Build/Fly senior design team. The wooden frame is an older university stand whose original builder is unknown. I modified it for automated testing.
+As propulsion and electronics subsystem lead for the University of Tennessee, Knoxville's 2025-26 AIAA Design/Build/Fly senior design team. The stand itself has been in use by the university for years, and was a previous student's senior design project. I used Arduino to modify it for automated testing. 
 
 ![Wooden thrust stand frame with a motor, propeller and speed controller mounted](images/stand-frame.jpg)
 
 ## Why I built it
 
-Our original stand used a kitchen scale, a camera and manual throttle control, so people had to be near a spinning propeller. During one test, a motor came loose and flew toward the doorway where teammates were standing.
+The original stand used a kitchen scale to measure thrust, and a camera was pointed at it to record the thrust data. The ESC would be connected to an R/C receiver, and the user would manually position the throttle and call out the percentages. This was generally inefficient, and previous senior design teams would select the best motor prop combo based off of max thrust alone. It was also unsafe because the user had to be in the room with the running test stand. During one test performed by my teammates, a motor came loose and flew toward the doorway where my teammates were standing.
 
-I automated the throttle first, so no one had to be near the stand. Then I automated the data collection.
+I automated the throttle control first, so no one had to be near the stand to run a test. Once this worked reliably, I began automating data collection using spare parts in the UTK design build fly lab. 
 
 ## Results
 
 - Went from 3-5 tests a day to as many as 30
-- Tests run after a countdown, with no one in the room
-- The data helped us compare motors, propellers and speed controllers on thrust, power draw and endurance
+- Tests only run after a minimum 15 second countdown, giving users time to clear the room
+- Tests were able to collect additional more precise data, which helped us accurately choose the best motor, propeller, and speed controller for the plane that went to competition. 
 
 ### Comparing propellers
 
@@ -69,9 +69,9 @@ The frame pivots on the hinge below the vertical arm. Thrust pushes the end of t
 
 ![The empty motor mount at the top of the vertical arm, with weights holding down the base](images/stand-motor-mount.jpg)
 
-The motor bolts to the metal mount at the top. Weights and a clamp hold the base to the table.
+The motor bolts to the metal mount at the top. Weights and a few C clamps hold the base securely to the table.
 
-Each throttle step is held because the load cell needs time to settle. An earlier version used a continuous ramp, which gave less accurate readings.
+There are two main test types, a step test and a ramp test. The ramp test was developed first, but did not give the best data since it did not allow the load cell to settle. We primarily used the step test to get the best data on thrust output across the throttle range, since it actually allowed the load cell to settle. 
 
 Endurance is estimated from the average current at each throttle level, using 90% of the battery's rated capacity:
 
@@ -119,7 +119,7 @@ The earlier versions are kept for reference and should not be used for testing. 
 
 - Add a stop command, and cut the throttle automatically if the load cell stops responding
 - Leave the first few seconds of each step out of the averages, while the load cell settles
-- Calculate thrust per watt on the Arduino
+- Calculate thrust per watt on the Arduino, debug issues with the hall effect sensor
 - Apply the 2x lever-arm correction in the code
 - Find the cause of the thrust swings at high throttle. The motor's speed could be heard changing, and it stopped with the propeller removed, so the swings are not only a measurement error. They continued with several different speed controllers. Possible causes are the propeller pulling in its own wash in a small room, and battery voltage dropping under load
 - Replace the scale's plywood plates with a stiffer material, to see if it improves the zero reading
