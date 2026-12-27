@@ -2,7 +2,7 @@
 
 An automated test stand for brushless motors and propellers. It sends PWM signals to the ESC for throttle commands, records thrust from a load cell, and reads voltage and current from a hall effect sensor. It then saves each test to an SD card as a CSV file.
 
-As propulsion and electronics subsystem lead for the University of Tennessee, Knoxville's 2025-26 AIAA Design/Build/Fly senior design team; I was responsible for designing, testing, and implementing the radio control system and the propulsion system. The stand itself has been in use by the university for years, and was a previous student's senior design project. I modified it for automated testing using Arduino, which increased throughput and data precision. 
+As propulsion and electronics subsystem lead for the University of Tennessee, Knoxville's 2025-26 AIAA Design/Build/Fly senior design team, I was responsible for designing, testing, and implementing the radio control system and the propulsion system. The stand itself has been in use by the university for years, and was a previous student's senior design project. I modified it for automated testing using Arduino, which increased throughput and data precision. 
 
 ![Wooden thrust stand frame with a motor, propeller and speed controller mounted](images/stand-frame.jpg)
 
@@ -94,7 +94,7 @@ Endurance is estimated from the average current at each throttle level, using 90
 | A0 | Current sensor output |
 | A1 | Voltage sensor output |
 
-The SD card module also uses the SPI pins: 11, 12,and 13 on an Uno, or 50, 51, and 52 on a Mega.
+The SD card module also uses the SPI pins: 11, 12, and 13 on an Uno, or 50, 51, and 52 on a Mega.
 
 ## Running a test
 
