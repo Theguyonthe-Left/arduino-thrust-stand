@@ -2,7 +2,7 @@
 
 An automated test stand for brushless motors and propellers. It sends PWM signals to the esc for throttle commands, records thrust from a load cell, and reads voltage and current from a hall effect sensor. It then saves each test to an SD card as a CSV file.
 
-As propulsion and electronics subsystem lead for the University of Tennessee, Knoxville's 2025-26 AIAA Design/Build/Fly senior design team. The stand itself has been in use by the university for years, and was a previous student's senior design project. I used Arduino to modify it for automated testing. 
+As propulsion and electronics subsystem lead for the University of Tennessee, Knoxville's 2025-26 AIAA Design/Build/Fly senior design team; I was responsible for designing, testing, and implementing the radio control system and the propulsion system. The stand itself has been in use by the university for years, and was a previous student's senior design project. I used Arduino to modify it for automated testing, which increased throughput and data precision. 
 
 ![Wooden thrust stand frame with a motor, propeller and speed controller mounted](images/stand-frame.jpg)
 
