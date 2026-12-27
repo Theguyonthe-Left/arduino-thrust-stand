@@ -1,8 +1,8 @@
 # Arduino Propulsion Test Stand
 
-An automated test stand for brushless motors and propellers. It sends PWM signals to the esc for throttle commands, records thrust from a load cell, and reads voltage and current from a hall effect sensor. It then saves each test to an SD card as a CSV file.
+An automated test stand for brushless motors and propellers. It sends PWM signals to the ESC for throttle commands, records thrust from a load cell, and reads voltage and current from a hall effect sensor. It then saves each test to an SD card as a CSV file.
 
-As propulsion and electronics subsystem lead for the University of Tennessee, Knoxville's 2025-26 AIAA Design/Build/Fly senior design team; I was responsible for designing, testing, and implementing the radio control system and the propulsion system. The stand itself has been in use by the university for years, and was a previous student's senior design project. I used Arduino to modify it for automated testing, which increased throughput and data precision. 
+As propulsion and electronics subsystem lead for the University of Tennessee, Knoxville's 2025-26 AIAA Design/Build/Fly senior design team; I was responsible for designing, testing, and implementing the radio control system and the propulsion system. The stand itself has been in use by the university for years, and was a previous student's senior design project. I modified it for automated testing using Arduino, which increased throughput and data precision. 
 
 ![Wooden thrust stand frame with a motor, propeller and speed controller mounted](images/stand-frame.jpg)
 
@@ -10,13 +10,13 @@ As propulsion and electronics subsystem lead for the University of Tennessee, Kn
 
 The original stand used a kitchen scale to measure thrust, and a camera was pointed at it to record the thrust data. The ESC would be connected to an R/C receiver, and the user would manually position the throttle and call out the percentages. This was generally inefficient, and previous senior design teams would select the best motor prop combo based off of max thrust. It was also unsafe because the user had to be in the room with the running test stand. During one test performed by my teammates, a motor came loose and flew toward the doorway where my teammates were standing.
 
-I automated the throttle control first, so no one had to be near the stand to run a test. Once this worked reliably, I began automating data collection using spare parts in the UTK design build fly lab. 
+I automated the throttle control first, so no one had to be near the stand to run a test. Once this worked reliably, I began automating data collection using spare parts in the UTK Design/Build/Fly lab. 
 
 ## Results
 
 - Went from 3-5 tests a day to as many as 30
 - Tests only run after a minimum 10 second countdown, giving users time to clear the room
-- Tests were able to collect additional more precise data, which helped us accurately choose the best motor, propeller, and speed controller for the plane that went to competition. 
+- Tests were able to collect additional, more precise data, which helped us accurately choose the best motor, propeller, and speed controller for the plane that went to competition. 
 
 ### Comparing propellers
 
@@ -50,7 +50,7 @@ Voltage and current for these runs were read from an inline power analyzer and n
 | 70% | 7.42 | 7.22 | 3% |
 | 80% | 9.65 | 9.02 | 7% |
 
-The load cell was recalibrated between them. The voltage, current, power and energy columns are blank because these runs came before the current sensor.
+The load cell was recalibrated between them. The voltage, current, power, and energy columns are blank because these runs came before the current sensor.
 
 ## How it works
 
@@ -59,7 +59,7 @@ The main sketch is [`LongThrustTest2`](LongThrustTest2/LongThrustTest2.ino). It 
 | Test | What it does | What it records |
 |---|---|---|
 | Thrust test | Steps from 20% to 75% throttle in 5% steps, holding each for 5 seconds | Time, throttle, thrust |
-| Power analysis | Holds 30%, 50%, 60% and 70% throttle for 20 seconds each | Thrust, voltage, current, power, energy used and estimated endurance |
+| Power analysis | Holds 30%, 50%, 60% and 70% throttle for 20 seconds each | Thrust, voltage, current, power, energy used, and estimated endurance |
 
 **The CSV files record the force on the scale, which is half the motor's thrust.** The motor is on the vertical arm, which is half as long as the horizontal arm that presses on the scale. Multiply `force_N` by 2 to get thrust. The propeller graph above already includes this.
 
@@ -81,9 +81,9 @@ Endurance is estimated from the average current at each throttle level, using 90
 
 - Arduino Mega (the first version used an Uno)
 - Load cell with HX711 amplifier
-- Matek HCS-150A Hall effect current and voltage sensor
+- Matek HCS-150A Hall effect current and voltage sensor, readings not yet reliable
 - SD card module
-- Electronic speed controller (ESC), motor and propeller
+- Electronic speed controller (ESC), motor, and propeller
 
 | Arduino pin | Connects to |
 |---|---|
@@ -94,11 +94,11 @@ Endurance is estimated from the average current at each throttle level, using 90
 | A0 | Current sensor output |
 | A1 | Voltage sensor output |
 
-The SD card module also uses the SPI pins: 11, 12 and 13 on an Uno, or 50, 51 and 52 on a Mega.
+The SD card module also uses the SPI pins: 11, 12,and 13 on an Uno, or 50, 51, and 52 on a Mega.
 
 ## Running a test
 
-1. Install the [HX711 library](https://github.com/bogde/HX711) by Bogdan Necula. The SD, SPI and Servo libraries come from Arduino.
+1. Install the [HX711 library](https://github.com/bogde/HX711) by Bogdan Necula. The SD, SPI, and Servo libraries come from Arduino.
 2. **Take the propeller off**, then calibrate the ESC (option 2).
 3. Calibrate the load cell with a known weight (option 1). This is needed each time the Arduino restarts.
 4. Secure the motor and propeller, then choose a test (option 3 or 6).
