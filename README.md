@@ -8,7 +8,7 @@ As propulsion and electronics subsystem lead for the University of Tennessee, Kn
 
 ## Why I built it
 
-The original stand used a kitchen scale to measure thrust, and a camera was pointed at it to record the thrust data. The ESC would be connected to an R/C receiver, and the user would manually position the throttle and call out the percentages. This was generally inefficient, and previous senior design teams would select the best motor prop combo based off of max thrust alone. It was also unsafe because the user had to be in the room with the running test stand. During one test performed by my teammates, a motor came loose and flew toward the doorway where my teammates were standing.
+The original stand used a kitchen scale to measure thrust, and a camera was pointed at it to record the thrust data. The ESC would be connected to an R/C receiver, and the user would manually position the throttle and call out the percentages. This was generally inefficient, and previous senior design teams would select the best motor prop combo based off of max thrust. It was also unsafe because the user had to be in the room with the running test stand. During one test performed by my teammates, a motor came loose and flew toward the doorway where my teammates were standing.
 
 I automated the throttle control first, so no one had to be near the stand to run a test. Once this worked reliably, I began automating data collection using spare parts in the UTK design build fly lab. 
 
