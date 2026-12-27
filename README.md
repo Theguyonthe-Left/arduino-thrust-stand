@@ -15,7 +15,7 @@ I automated the throttle control first, so no one had to be near the stand to ru
 ## Results
 
 - Went from 3-5 tests a day to as many as 30
-- Tests only run after a minimum 15 second countdown, giving users time to clear the room
+- Tests only run after a minimum 10 second countdown, giving users time to clear the room
 - Tests were able to collect additional more precise data, which helped us accurately choose the best motor, propeller, and speed controller for the plane that went to competition. 
 
 ### Comparing propellers
